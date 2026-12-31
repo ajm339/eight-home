@@ -1,6 +1,6 @@
 # FAQ and troubleshooting
 
-[Setup with screenshots](GOOGLE_HOME.md) · [Deployment and recovery](../DEPLOY.md) · [Bed controls](../BED.md)
+[Setup with screenshots](GOOGLE_HOME.md) · [Deployment and recovery](DEPLOY.md) · [Bed controls](BED.md)
 
 | Symptom | Start here |
 |---|---|
@@ -38,7 +38,7 @@ A speaker reply alone cannot establish what the Pod did. Google chooses the word
 
 Yes. The earlier bridge blocked all edits within one minute. The current release lets you correct a verified time immediately. For example, change 8 AM to 7 AM, then back to 8 AM. Say the member and bed in both requests. Check for **two** commands and confirm the next ring. The pilot had a case where only the first request arrived.
 
-The bridge checks the latest confirmed ring before a fast correction and verifies each change twice. It retries reads, never a timed-out write. The connector descriptions we reviewed gave no daily alarm-edit quota. The bridge honors rate limits it receives. [Timing and error behavior](../BED.md#alarm-verification)
+The bridge checks the latest confirmed ring before a fast correction and verifies each change twice. It retries reads, never a timed-out write. [Eight Sleep’s connector limits](https://public-api.8slp.net/connectors#developers) allow 10 attempted changes in five minutes and 50 a day, including failures. A replacement can consume multiple changes. [Timing and error behavior](BED.md#alarm-verification)
 
 ## Why did it change a schedule or create two alarms?
 
@@ -63,17 +63,17 @@ The connector operates on the signed-in member’s own side. Two sleepers share 
 
 Close stale sign-in tabs. Keep the terminal running, open the fresh local link on the same computer and start again with the correct account. Finish in that browser within five minutes of clicking sign-in. Use a separate browser profile or another browser for the other person. This fixed a sign-in problem in the pilot. Avoid switching browsers halfway through the redirect. If sign-in still fails in Eight Sleep itself, use the provider’s account recovery.
 
-If the browser succeeded but the terminal says **Transfer unconfirmed**, check SSH and rerun `deploy/reconnect first` with the same member and SSH host. It can resume the pending approval before expiry. Wait for the service-active message. [Interrupted transfer details](../DEPLOY.md#if-the-browser-succeeds-but-the-server-transfer-fails)
+If the browser succeeded but the terminal says **Transfer unconfirmed**, check SSH and rerun `deploy/reconnect first` with the same member and SSH host. It can resume the pending approval before expiry. Wait for the service-active message. [Interrupted transfer details](DEPLOY.md#if-the-browser-succeeds-but-the-server-transfer-fails)
 
 ## Where is the email with my pairing code?
 
-The default setup sends no email. Open linking on the phone and run `deploy/pair` privately. The latest SSH code works once for 15 minutes. `deploy/pair --copy` replaces the clipboard. An optional **Email me a code** button appears only with [email configuration](../DEPLOY.md#optional-pairing-by-email). An emailed code lasts ten minutes and belongs to the same linking screen. A new request replaces the previous email code.
+The default setup sends no email. Open linking on the phone and run `deploy/pair` privately. The latest SSH code works once for 15 minutes. `deploy/pair --copy` replaces the clipboard. An optional **Email me a code** button appears only with [email configuration](DEPLOY.md#optional-pairing-by-email). An emailed code lasts ten minutes and belongs to the same linking screen. A new request replaces the previous email code.
 
 ## Why is one bed offline? Will the login expire tomorrow?
 
 Check the Pod in the Eight Sleep app and confirm the service reports the right number of profiles. The pilot used short-lived access tokens with automatic renewal. The observed one-hour access token and roughly 59-day refresh window are examples. Revocation or extended inactivity can require another sign-in.
 
-Run `deploy/reconnect second` for the affected ID from the trusted computer. Verify the side, then sync. Keep the working member and Google link intact. Optional [email recovery](../DEPLOY.md#email-recovery-for-a-disconnected-member) requires prior setup and a local helper on the trusted computer. An email link opened only on a phone cannot complete that flow.
+Run `deploy/reconnect second` for the affected ID from the trusted computer. Verify the side, then sync. Keep the working member and Google link intact. Optional [email recovery](DEPLOY.md#email-recovery-for-a-disconnected-member) requires prior setup and a local helper on the trusted computer. An email link opened only on a phone cannot complete that flow.
 
 ## The service is missing or has a [test] label
 
@@ -81,7 +81,7 @@ Check the Google account on both the phone and Developer Console. Save the Cloud
 
 ## Linking fails or the page returns invalid_grant
 
-Start from Google Home. A bare visit to `/authorize` lacks the required Google parameters. Verify the project ID used by `setup.js`, fixed client ID `eight-home`, private client secret, exact HTTPS URLs and Caddy routing. Check that `GET /health` succeeds and `POST /fulfillment` without authorization returns 401. Do not paste callback URLs or tokens into issues. A rejected Eight Sleep token refresh is a separate problem that calls for member reconnect.
+Start from Google Home. A bare visit to `/authorize` lacks the required Google parameters. Verify the project ID used by `src/cli/setup.ts`, fixed client ID `eight-home`, private client secret, exact HTTPS URLs and Caddy routing. Check that `GET /health` succeeds and `POST /fulfillment` without authorization returns 401. Do not paste callback URLs or tokens into issues. A rejected Eight Sleep token refresh is a separate problem that calls for member reconnect.
 
 ## Google says the scene is missing or ignores my phrase
 
@@ -89,4 +89,4 @@ Disable legacy wake-time scenes and routines. Sync devices, then use the named B
 
 ## Why does a temperature change turn the bed on or round the number?
 
-A temperature request starts the selected side if needed. Eight Sleep accepts whole levels from −10 to +10. Degree settings are approximations. Use `node convert.js 80 F`, `node convert.js 26.5 C` or `node convert.js -3 level` to check the mapping. For example, a 108°F alarm can have a fractional level. Only a newly created one-time copy rounds that setting. [Calibration instructions](../DEPLOY.md#temperatures)
+A temperature request starts the selected side if needed. Eight Sleep accepts whole levels from −10 to +10. Degree settings are approximations. Use `npm run convert -- 80 F`, `npm run convert -- 26.5 C` or `npm run convert -- -3 level` to check the mapping. For example, a 108°F alarm can have a fractional level. Only a newly created one-time copy rounds that setting. [Calibration instructions](DEPLOY.md#temperatures)

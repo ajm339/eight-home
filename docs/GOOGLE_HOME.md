@@ -1,6 +1,6 @@
 # Set up Google Home
 
-[Overview](../README.md) · [VPS commands](../DEPLOY.md) · [Troubleshooting](FAQ.md)
+[Overview](../README.md) · [VPS commands](DEPLOY.md) · [Troubleshooting](FAQ.md)
 
 There are three Google surfaces. The **Developer Console** tells Google how to contact your bridge. The **phone app** links the household and assigns rooms. **Google Home for web** adds optional power phrases. You can use the beds before creating any scripts.
 
@@ -30,8 +30,8 @@ export BRIDGE_HOST='bed.example.org'
 
 ## 2. Prepare the bridge and accounts
 
-1. Follow [Choose one hosting route](../DEPLOY.md#choose-one-hosting-route) and **Install steps 1–4**. Reuse the project above. The installer creates a server-side Eight Sleep client. Running `setup.js` with the project ID creates the separate Google linking secret.
-2. In Eight Sleep, open the Pod selector. Record each person’s displayed side. Copy [the household example](../household.example.json) into the private location specified in the installer. Keep the IDs stable. The first entry can be either side.
+1. Follow [Choose one hosting route](DEPLOY.md#choose-one-hosting-route) and **Install steps 1–4**. Reuse the project above. The installer creates a server-side Eight Sleep client. Running `src/cli/setup.ts` with the project ID creates the separate Google linking secret.
+2. In Eight Sleep, open the Pod selector. Record each person’s displayed side. Copy [the household example](../.env.example) into the private location specified in the installer. Keep the IDs stable. The first entry can be either side.
 3. The install commands enroll the first member. Run `deploy/reconnect second` from the checkout for the second member if present. Enroll members one at a time. Open the printed loopback URL on the computer running the command. Verify the displayed name and side, sign in to that person’s account and approve only device read and control. Use a different browser profile for the second person.
 4. Wait for **Verified member and installed credentials. Service active.** for each member. A browser success page alone is insufficient. The second account can also be added after linking by syncing again.
 5. Check that the public health endpoint returns `{"ok":true}` and an unauthenticated fulfillment POST returns HTTP 401. Confirm the service reports the expected number of live profiles.
@@ -88,7 +88,7 @@ Click **Save** at the bottom. Return to **Develop** and verify the integration a
 1. In Google Home, select your home and tap **+ → Link app or service → Works with Google**. Some versions show **Device → Add a different way → Works with Google Home**.
 2. Search for **Eight Sleep for Google Home**. A private draft may appear with a **[test]** prefix. Select your integration and check the sign-in page is on your own bridge hostname.
 3. When the **One-time pairing code** field appears, run `deploy/pair` from the local checkout in your own private terminal. This generates a single-use code over SSH. With clipboard sharing enabled, `deploy/pair --copy` copies it instead. This replaces the clipboard. Clear it after pasting.
-4. Enter the latest code within 15 minutes. Tap **Link Google Home** and finish the handoff in the app. No email is sent by default. [Optional email pairing](../DEPLOY.md#optional-pairing-by-email)
+4. Enter the latest code within 15 minutes. Tap **Link Google Home** and finish the handoff in the app. No email is sent by default. [Optional email pairing](DEPLOY.md#optional-pairing-by-email)
 5. Select each **Bed** in turn, tap **Next** and assign the correct home and room. Use the same room for both if they share a Pod. Record the exact room and device names shown in Google Home.
 
 ![The bridge’s one-time pairing page with the empty code field and Link Google Home button](screenshots/pairing.jpg)
@@ -115,9 +115,9 @@ This step is optional. The pilot kept one power script per person and deactivate
 3. Generate the YAML on your trusted computer where the private household file is installed. Use the correct ID and exact room name. Copy only the output of **one** command per script.
 
 ```sh
-node voice-script.js first power "Main Bedroom"
+node src/cli/voice-script.ts first power "Main Bedroom"
 # After saving the first routine, generate the second if needed.
-node voice-script.js second power "Main Bedroom"
+node src/cli/voice-script.ts second power "Main Bedroom"
 ```
 
 4. In a new script replace the entire sample template with the generated YAML. For an existing script preserve intentional custom phrases and unrelated actions. In each `devices` line use the editor’s autocomplete to select the actual bed and room. The generated name is a starting point. For instance your editor may say `Jo's Bed - Bedroom` instead of `Jo's side - Main Bedroom`. Check both the on and off actions target the same member.
@@ -159,7 +159,7 @@ automations:
 ![The saved power routine has a blue Activate switch and an execution log icon](screenshots/web-active.jpg)
 
 6. Repeat for the other member. For upgrades, deactivate only legacy Eight Sleep wake-time and skip routines. Leave unrelated household automations alone. If a phrase is already working, avoid adding another routine for it.
-7. To use the longer phrasing from the pilot, put the following in the private `~/.config/eight-home/power-phrases.json` before generating the first script. This yields “Turn on Jo’s side of the bed”, “Turn on Jo’s side of bed” and “Turn off Jo’s side of the bed”. Regenerate, validate and save after changes. [Other templates](../DEPLOY.md#google-home-voice-controls)
+7. To use the longer phrasing from the pilot, put the following in the private `~/.config/eight-home/power-phrases.json` before generating the first script. This yields “Turn on Jo’s side of the bed”, “Turn on Jo’s side of bed” and “Turn off Jo’s side of the bed”. Regenerate, validate and save after changes. [Other templates](DEPLOY.md#google-home-voice-controls)
 
 ```json
 {"first":{"on":["sideThe","side"],"off":["sideThe"]}}
@@ -171,4 +171,4 @@ automations:
 2. On the trusted computer run `ssh eight-home 'journalctl -u eight-home -f'`. Say one phrase from the [command table](../README.md#what-you-can-say). For a script, the clock icon in the editor also opens execution logs.
 3. Check for **Home control** with the right member, command and result. **SYNC** lists devices. **QUERY** reads state. **EXECUTE** carries a change. The bridge receives structured commands rather than a transcript.
 4. Verify the result in Eight Sleep and check the other side. For a correction, use the bed’s full name again and look for a second command. A one-time change appears under the next ring. The regular weekday time can remain visible.
-5. Restore any agreed test changes, verify the result and stop log following with Ctrl+C. Do not skip the next ring just to undo a time edit. [Acceptance checklist](../ACCEPTANCE.md) · [Troubleshooting](FAQ.md)
+5. Restore any agreed test changes, verify the result and stop log following with Ctrl+C. Do not skip the next ring just to undo a time edit. [Acceptance checklist](ACCEPTANCE.md) · [Troubleshooting](FAQ.md)

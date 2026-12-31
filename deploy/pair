@@ -16,8 +16,9 @@ host=${1:-eight-home}
 opts=(-o BatchMode=yes -o ConnectTimeout=10)
 if [[ -f "$HOME/.config/eight-home/ssh.conf" ]]; then opts+=(-F "$HOME/.config/eight-home/ssh.conf"); fi
 key=$(ssh "${opts[@]}" "$host" 'cd /opt/eight-home && sudo -Hu eight-home /opt/node24/bin/node --input-type=module' <<'NODE'
-import {load,save,digest,nonce} from './oauth.js'
-if(!(await load("google"))?.project)throw Error("Run setup.js first")
+import {existsSync} from 'node:fs'
+const {load,save,digest,nonce}=await import(existsSync('./src/config/store.ts')?'./src/config/store.ts':'./oauth.js')
+if(!(await load("google"))?.project)throw Error("Run npm run setup first")
 const key=nonce().slice(0,18)
 await save("pair",{hash:digest(key),expires:Date.now()+900000})
 await save("pair-display",null)

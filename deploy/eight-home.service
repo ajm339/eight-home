@@ -9,7 +9,7 @@ Group=eight-home
 WorkingDirectory=/opt/eight-home
 Environment=EIGHT_MODE=live
 Environment=HOME=/var/lib/eight-home
-ExecStart=/opt/node24/bin/node server.js
+ExecStart=/opt/node24/bin/node src/server.ts
 Restart=on-failure
 RestartSec=5
 UMask=0077

@@ -27,6 +27,10 @@ id_ed25519*
 *.json
 *.json.*
 *.jsonl
-!/household.example.json
+!/.env.example
+!/tsconfig*.json
+dist/
+coverage/
+*.tsbuildinfo
 !/package.json
 !/package-lock.json

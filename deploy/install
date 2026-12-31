@@ -24,8 +24,8 @@ export PATH=/opt/node24/bin:$PATH
 id eight-home >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/eight-home --shell /usr/sbin/nologin eight-home
 install -d -o eight-home -g eight-home -m 700 /var/lib/eight-home/.config/eight-home
 npm ci --ignore-scripts --omit=dev --no-audit --no-fund
-node --test
+npm test
 install -m644 deploy/eight-home.service /etc/systemd/system/
 systemctl daemon-reload
-sudo -Hu eight-home /opt/node24/bin/node --input-type=module -e 'import {client} from "./oauth.js";await client()'
-echo 'Run setup.js as eight-home, connect the first member and configure HTTPS per DEPLOY.md.'
+sudo -Hu eight-home /opt/node24/bin/node --input-type=module -e 'import {client} from "./src/eight-sleep/oauth.ts";await client()'
+echo 'Run src/cli/setup.ts as eight-home, connect the first member and configure HTTPS per docs/DEPLOY.md.'
