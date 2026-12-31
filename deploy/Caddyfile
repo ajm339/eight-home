@@ -1,0 +1,9 @@
+{$BRIDGE_HOST} {
+	@public path /authorize /token /fulfillment /health
+	handle @public {
+		reverse_proxy 127.0.0.1:49383
+	}
+	handle {
+		respond 404
+	}
+}

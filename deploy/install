@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run as root from the archive on a fresh Ubuntu server.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+test "$EUID" = 0
+test "$(uname -m)" = x86_64
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y --no-install-recommends ca-certificates curl xz-utils caddy sudo
+if ! test -x /opt/node24/bin/node; then
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt -o "$work/sums"
+  archive=$(awk '/ node-v24\.[0-9]+\.[0-9]+-linux-x64.tar.xz$/ {print $2}' "$work/sums")
+  test -n "$archive"
+  version=${archive#node-}
+  version=${version%-linux-x64.tar.xz}
+  curl -fsSL "https://nodejs.org/dist/$version/$archive" -o "$work/$archive"
+  (cd "$work"; grep " $archive$" sums | sha256sum -c -)
+  install -d /opt/node24
+  tar -xf "$work/$archive" --strip-components=1 -C /opt/node24
+fi
+export PATH=/opt/node24/bin:$PATH
+id eight-home >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/eight-home --shell /usr/sbin/nologin eight-home
+install -d -o eight-home -g eight-home -m 700 /var/lib/eight-home/.config/eight-home
+npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+node --test
+install -m644 deploy/eight-home.service /etc/systemd/system/
+systemctl daemon-reload
+sudo -Hu eight-home /opt/node24/bin/node --input-type=module -e 'import {client} from "./oauth.js";await client()'
+echo 'Run setup.js as eight-home, connect the first member and configure HTTPS per DEPLOY.md.'

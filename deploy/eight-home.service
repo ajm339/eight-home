@@ -1,0 +1,25 @@
+[Unit]
+Description=Eight Sleep for Google Home
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=eight-home
+Group=eight-home
+WorkingDirectory=/opt/eight-home
+Environment=EIGHT_MODE=live
+Environment=HOME=/var/lib/eight-home
+ExecStart=/opt/node24/bin/node server.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/eight-home/.config/eight-home
+CapabilityBoundingSet=
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
