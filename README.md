@@ -55,3 +55,7 @@ Anyone with access to these devices in Google Home can control either side. A sp
 - [Report a security issue privately](SECURITY.md)
 
 This community project is unaffiliated with Google and Eight Sleep. It uses a private draft integration for each installation.
+
+## License
+
+[MIT](LICENSE) © 2026 ajm339
