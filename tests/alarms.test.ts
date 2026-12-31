@@ -162,6 +162,7 @@ test("Named Google EXECUTE commands go to the exact authenticated member only", 
       return {
         online: true,
         on: time !== null,
+        stop: time === null ? "skipped" : undefined,
         ring: time ? { time: time.slice(-5), at: 1, key: "test" } : undefined,
       };
     },
@@ -482,6 +483,7 @@ test("Unchanged time and duplicate skip return alreadyInState without extra writ
     errorCode: "alreadyInState",
   });
   assert.equal(f.writes.length, 0);
+  t.mock.method(Date, "now", () => Date.parse("2027-01-04T05:00:00-05:00"));
   assert.equal((await send("skip", null)).status, "SUCCESS");
   assert.equal((await send("again", null)).errorCode, "alreadyInState");
   assert.equal(f.writes.length, 1);
@@ -587,7 +589,7 @@ test("MCP HTTP 429 propagates its retry time without leaking the response body",
 });
 
 test("Skip acknowledged without a change produces a Google error and never skips a second ring", async (t) => {
-  t.mock.method(Date, "now", () => now);
+  t.mock.method(Date, "now", () => Date.parse("2027-01-04T05:00:00-05:00"));
   const f = fixture();
   let writes = 0;
   const send = await googleClock(async (tool, args = {}) => {

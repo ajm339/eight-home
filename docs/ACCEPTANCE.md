@@ -22,7 +22,9 @@ Use wording appropriate to your own household. For each request, check the speak
 | Set Jo’s bed warmth to minus two | SetModes | Jo’s side shows level −2. Verify Fahrenheit and Celsius translations separately. |
 | Set the wake time on Jo’s bed to 7 AM | SetModes | Tomorrow’s next ring moves. Repeats keep their original time and methods. Only a new one-time copy can round a fractional thermal level. |
 | Set the wake time on Jo’s bed to 8 AM | SetModes | A rapid correction produces a second request and updates the same one-time ring. No duplicate alarms. |
-| Turn off the alarm on Sam’s bed | SetToggles | Only the next ring is skipped. Bed temperature and future repeats stay intact. Restore the intended wake-up in the app. |
+| Turn off the alarm on Sam’s bed | SetToggles | Only the selected side powers down. An upcoming ring today is skipped. Future repeats stay intact. Restore the intended wake-up in the app. |
+
+For a ringing alarm use the same phrase, then check for stopped vibration and no resumed snooze. Confirm the following ring and the other side in Eight Sleep. Record physical behavior separately from the power readback.
 
 Do not assume “my alarm” identifies an Eight Sleep member. See [the command log guide](FAQ.md#google-said-it-worked-but-the-alarm-didnt-move) if Google creates a speaker alarm or acknowledges something that did not happen.
 

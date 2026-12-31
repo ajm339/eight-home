@@ -178,6 +178,28 @@ export async function readAlarm(call: AlarmCall, expected?: VerifiedRing) {
   );
 }
 
+// Only edit a future ring on the Pod's current calendar date. Inside the
+// transport timeout a repeating alarm could advance while skip_next is in flight.
+export async function skipToday(
+  call: AlarmCall,
+  before: Snapshot,
+  requestedAt: number,
+) {
+  if (!before.timezone) throw new AlarmUnverified("Missing Pod timezone");
+  const date = new Intl.DateTimeFormat("sv-SE", { timeZone: before.timezone });
+  const now = Date.now();
+  const target = before.next_alarm;
+  if (!target) return;
+  const at = when(target.next_ring);
+  if (date.format(requestedAt) !== date.format(now))
+    throw new AlarmUnverified("Pod date changed during request");
+  if (at <= now + 10000 || date.format(at) !== date.format(now)) return;
+  const original = before.alarms.find((a) => a.id === target.id);
+  check(original, "Missing alarm");
+  const result = await changeFromSnapshot(call, before, null, now, false);
+  return result.unchanged ? undefined : original;
+}
+
 export async function changeNext(
   call: AlarmCall,
   time: string | null,
@@ -185,8 +207,17 @@ export async function changeNext(
   tomorrow = false,
   expected?: VerifiedRing,
 ): Promise<WakeResult> {
-  const read = () => call("list_alarms");
   const before = await readAlarm(call, expected);
+  return changeFromSnapshot(call, before, time, now, tomorrow);
+}
+async function changeFromSnapshot(
+  call: AlarmCall,
+  before: Snapshot,
+  time: string | null,
+  now: number,
+  tomorrow: boolean,
+): Promise<WakeResult> {
+  const read = () => call("list_alarms");
   // An update can succeed even if its response is lost. Reconcile by ID.
   async function update(args: AlarmEdit) {
     try {

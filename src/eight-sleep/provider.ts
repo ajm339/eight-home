@@ -1,3 +1,4 @@
+import { stopToday } from "../alarms/stop.ts";
 import { calibration } from "./temperature.ts";
 import { changeNext, readAlarm } from "../alarms/changes.ts";
 import { connect, powerState } from "./client.ts";
@@ -82,6 +83,7 @@ export async function liveProvider({
     async alarm(id, change) {
       if (!profiles.includes(id)) throw new DeviceError("deviceNotFound");
       try {
+        const requestedAt = Date.now();
         checkLimit(id);
         return await guard(
           id,
@@ -91,6 +93,14 @@ export async function liveProvider({
             verified(id, async (call, info) => {
               if (info.away?.isAway !== false)
                 throw new DeviceError("deviceNotReady");
+              if (change.time === null) {
+                if (info.isOnline !== true)
+                  throw new DeviceError("deviceOffline");
+                confirmed.delete(id);
+                const stopped = await stopToday(call, requestedAt, expected);
+                console.log("Wake stop", id, stopped.stop ?? "unchanged");
+                return stopped;
+              }
               const result = await changeNext(
                 call,
                 change.time,

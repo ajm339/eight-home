@@ -15,6 +15,7 @@ export interface Alarm extends WakeMethods, Ring {
   repeat_days: string[];
   skipping_next?: boolean;
   snoozing?: boolean;
+  ringing?: boolean;
 }
 export interface Snapshot {
   timezone: string;
@@ -31,6 +32,7 @@ export interface WakeResult {
   on: boolean;
   ring?: VerifiedRing;
   unchanged?: boolean;
+  stop?: "skipped" | "power-only";
 }
 export interface WakeRequest {
   requestId: string;

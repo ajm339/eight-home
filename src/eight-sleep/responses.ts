@@ -21,7 +21,7 @@ function validAlarm(value: unknown) {
     return false;
   if (!value.enabled) return true;
   if (typeof value.one_time !== "boolean") return false;
-  for (const field of ["skipping_next", "snoozing"]) {
+  for (const field of ["skipping_next", "snoozing", "ringing"]) {
     if (value[field] != null && typeof value[field] !== "boolean") return false;
   }
   return value.skipping_next === true || ring(value);

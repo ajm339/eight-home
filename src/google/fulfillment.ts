@@ -116,12 +116,13 @@ export function fulfillment(
     const change = parseAlarm(execution);
     if (change) {
       if (!provider.alarm) throw new DeviceError("functionNotSupported");
-      // The result's on bit belongs to the alarm, never to bed power.
+      // A stop also requires verified bed power. Time changes never set power.
       const outcome = await provider.alarm(id, { requestId, ...change });
       if (outcome?.unchanged) throw new DeviceError("alreadyInState");
       if (
         outcome?.online !== true ||
         outcome.on !== (change.time !== null) ||
+        (change.time === null && !outcome.stop) ||
         (change.time !== null && outcome.ring?.time !== change.time)
       )
         throw new DeviceError("transientError");
@@ -130,7 +131,11 @@ export function fulfillment(
         status: "SUCCESS",
         states: {
           online: true,
-          ...alarmStates({ on: outcome.on, time: outcome.ring?.time }),
+          ...(outcome.stop ? { on: false } : {}),
+          // If only power changed, leave tomorrow's alarm state to QUERY.
+          ...(outcome.stop === "power-only"
+            ? {}
+            : alarmStates({ on: outcome.on, time: outcome.ring?.time })),
         },
       };
     }

@@ -99,7 +99,7 @@ Restart the service after recording points. Ask Google to sync devices after a c
 
 ## Alarm behavior
 
-Each bed has a wake time mode and an alarm toggle. See [bed settings and example SetModes requests](BED.md). Moving a wake time affects only tomorrow’s next ring. Turning the alarm off skips the next ring. It cannot silence a ringing alarm. The bridge rounds a fractional thermal level to the nearest writable whole level for the one-time replacement only. The recurring alarm keeps its original settings. Check the next ring before retrying a failed request. A verified time change can be corrected immediately. The bridge remembers Google request IDs across restarts. It pauses a member’s changes for one minute after a skip or an uncertain result and respects longer rate limits from Eight Sleep. See [alarm verification](BED.md#alarm-verification).
+Each bed has a wake time mode and an alarm toggle. See [bed settings and example SetModes requests](BED.md). Moving a wake time affects only tomorrow’s next ring. Turning the alarm off skips an eligible upcoming ring today and powers down that side. If the next ring is tomorrow, only power changes. Dismissing a ringing or snoozed alarm through power-off is unverified. The bridge rounds a fractional thermal level to the nearest writable whole level for the one-time replacement only. The recurring alarm keeps its original settings. Check the next ring before retrying a failed request. A verified time change can be corrected immediately. The bridge remembers Google request IDs across restarts. It pauses a member’s changes for one minute after a skip or an uncertain result and respects longer rate limits from Eight Sleep. See [alarm verification](BED.md#alarm-verification).
 
 ## Optional pairing by email
 

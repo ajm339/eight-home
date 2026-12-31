@@ -103,7 +103,7 @@ If the old switches remain, [follow the sync checklist](FAQ.md#old-alarm-switche
 
 ## 6. Add power phrases on the web
 
-This step is optional. The pilot kept one power script per person and deactivated the old alarm scripts. Wake time, skipping and temperature use the Bed controls directly. A fixed alarm scene cannot carry an arbitrary new time.
+This step is optional. The pilot kept one power script per person and deactivated the old alarm scripts. Wake time, [alarm stop](BED.md#stopping-a-wake-up) and temperature use the Bed controls directly. A fixed alarm scene cannot carry an arbitrary new time.
 
 1. Open [Google Home for web](https://home.google.com/) with the linked account. Select the correct home. Open **Automations** and look under **Household routines**. If the editor is missing, check [Google’s Public Preview instructions](https://support.google.com/googlehome/answer/13323253?hl=en).
 2. If that member already has a power routine, open its title to edit. Otherwise click **Add new** at bottom right. Avoid the play icon. It can run multiple actions.

@@ -25,7 +25,7 @@ ssh eight-home 'journalctl -u eight-home --since "10 minutes ago" --utc --no-pag
 | No matching command, or only SYNC and QUERY | No change reached this handler. Confirm the account and exact Bed name. Try “Set the wake time on Jo’s bed to 7 AM.” For a power script check the web execution log and activation switch. |
 | A different member or multiple targets | Stop. Check the room, nickname, script targets and private side mapping before testing again. |
 | `SetModes SUCCESS` | This can mean warmth or wake time. Check the matching next ring in Eight Sleep. Keep exact times and raw provider data out of shared logs. |
-| `SetToggles SUCCESS` | The next alarm was skipped. A power command would be `OnOff`. |
+| `SetToggles SUCCESS` | The side is off. Check the matching **Wake stop** log for **skipped** or **power-only**. An ordinary bed power request logs **OnOff**. |
 | `alreadyInState` | The time was already selected or the wake-up already skipped. No new change was needed. |
 | `deviceBusy` | Let the current edit finish. After a skip or uncertain result, allow at least a minute. A provider rate limit can require longer. |
 | `transientError` | The result is unconfirmed. Check for both the original and any one-time alarm before retrying. |
@@ -44,7 +44,7 @@ The bridge checks the latest confirmed ring before a fast correction and verifie
 
 The intended behavior is one occurrence. A repeating alarm keeps its normal time and skips its next ring only after a one-time replacement is verified. The bridge moves an existing one-time alarm in place. The app may show the repeat alongside the replacement. If you see two **active** rings for tomorrow, or a changed weekly pattern, stop retrying and check the date, skip marker and repeat days in Eight Sleep. A partial failure can leave both alarms enabled. Restore the intended schedule in Eight Sleep before another test.
 
-“Turn off Jo’s bed” controls temperature. “Turn off the alarm on Jo’s bed” skips a wake-up. Skipping cannot stop an alarm that is already ringing. The next ring must be editable and scheduled for tomorrow. Choose a new time from 4:00 to 11:55 AM in five-minute steps. The bridge rejects ambiguous dates, conflicting alarms and active snoozes. After midnight, check the Pod’s local calendar.
+“Turn off Jo’s bed” controls temperature. “Turn off the alarm on Jo’s bed” powers down that side and skips an upcoming ring only if it is today in the Pod time zone. The [connector](https://public-api.8slp.net/connectors#what-it-can-do) cannot directly dismiss an active alarm. If vibration continues or a snooze returns, dismiss it in Eight Sleep. To change the wake time, the next ring must be editable and scheduled for tomorrow. Choose a new time from 4:00 to 11:55 AM in five-minute steps. The bridge rejects ambiguous dates, conflicting alarms and active snoozes. After midnight, check the Pod’s local calendar.
 
 ## Old alarm switches are offline
 

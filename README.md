@@ -18,10 +18,10 @@ Use the name assigned to the bed. These are example requests. Google decides how
 | “Set Sam’s bed to 80 degrees Fahrenheit” | Start Sam’s side if off and select the nearest supported level. |
 | “Set Jo’s bed warmth to minus two” | Use the Eight Sleep dial directly. |
 | “Set the wake time on Jo’s bed to 7 AM” | Move tomorrow’s next wake-up. Keep the repeating schedule. |
-| “Turn off the alarm on Sam’s bed” | Skip the next wake-up. Leave temperature control alone. |
+| “Turn off the alarm on Sam’s bed” | Skip the upcoming wake-up only if it is today, then turn off Sam’s side. |
 | “Turn off Jo’s bed” | Turn off temperature control. Leave alarms alone. |
 
-Use **wake time on [name]’s bed** to distinguish a Pod wake-up from a speaker alarm. Wake times run from 4:00 through 11:55 AM in five-minute steps. A time change requires an existing next ring tomorrow in the Pod time zone. The bridge cannot silence an alarm already ringing. [Full controls and limits](docs/BED.md)
+Use **wake time on [name]’s bed** to distinguish a Pod wake-up from a speaker alarm. Wake times run from 4:00 through 11:55 AM in five-minute steps. A time change requires an existing next ring tomorrow in the Pod time zone. For an alarm already ringing or snoozed, the bridge tries power-off only. Eight Sleep provides no direct dismiss command. Check that vibrations have actually stopped. [Full controls and limits](docs/BED.md)
 
 ## Set up your household
 

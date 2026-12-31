@@ -539,7 +539,7 @@ test("Stale targets and ambiguous bed commands cannot change a wake time or powe
   assert.deepEqual(writes, []);
 });
 
-test("Alarm changes never set power and power changes never skip the alarm", async () => {
+test("Alarm stop reports verified power off, time changes and normal power commands stay separate", async () => {
   const { provider, writes, data } = fixture();
   const changes: unknown[] = [];
   const run = fulfillment(
@@ -547,9 +547,11 @@ test("Alarm changes never set power and power changes never skip the alarm", asy
       ...provider,
       alarm: async (id, change) => {
         changes.push([id, change.time, change.tomorrow]);
+        if (change.time === null) data[id].on = false;
         return {
           online: true,
           on: change.time !== null,
+          stop: change.time === null ? "skipped" : undefined,
           ring: change.time
             ? { time: change.time, key: "test", at: 1 }
             : undefined,
@@ -570,9 +572,10 @@ test("Alarm changes never set power and power changes never skip the alarm", asy
   });
   assert.deepEqual(off.states, {
     online: true,
+    on: false,
     currentToggleSettings: { alarm: false },
   });
-  assert.equal(data.sam.on, true);
+  assert.equal(data.sam.on, false);
   data.jo.on = false;
   const moved = await send("jo", "SetModes", {
     updateModeSettings: { wake_time: "wake_0700" },
@@ -584,6 +587,7 @@ test("Alarm changes never set power and power changes never skip the alarm", asy
   });
   assert.equal(data.jo.on, false);
   assert.deepEqual(writes, []);
+  data.sam.on = true;
   await send("sam", "OnOff", { on: false });
   assert.deepEqual(changes, [
     ["sam", null, undefined],

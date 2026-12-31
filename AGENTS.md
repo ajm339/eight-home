@@ -24,7 +24,7 @@ This repository runs a private, single-household Cloud-to-cloud bridge. Treat ea
 | Household identity | `src/config/household.ts`, `src/cli/enroll.ts`, `src/eight-sleep/provider.ts` | Validate the connected member and side before writes. Reject mixed or ambiguous targets. |
 | Google protocol | `src/server.ts`, `src/bridge.ts`, `src/google/fulfillment.ts`, `src/google/wake-controls.ts` | Stable bed IDs, fresh reads around EXECUTE, replay protection and per-device errors. |
 | Device controls | `src/eight-sleep/client.ts`, `src/eight-sleep/temperature.ts`, `src/eight-sleep/provider.ts` | Device-only permission, explicit tool list, no sleep data or Autopilot changes. Setting a temperature starts only the selected side. |
-| Wake-ups | `src/alarms/plan.ts`, `src/alarms/changes.ts` | Pod-local tomorrow, one occurrence, verified replacement before skip, no recurring edits. Retry reads only. Preserve request IDs, per-member ordering and throttling. |
+| Wake-ups | `src/alarms/plan.ts`, `src/alarms/changes.ts`, `src/alarms/stop.ts` | Wake time targets tomorrow. Alarm stop targets today and powers off that side. Bed-off alone never edits alarms. Verify a replacement before skipping a repeat. Retry reads only. Preserve request IDs, per-member ordering and throttling. |
 | Sign-in and recovery | `src/eight-sleep/oauth.ts`, `src/cli/login.ts`, `deploy/reconnect`, `src/cli/recovery-helper.ts` | One refresh owner, local callbacks, side verification, resumable transfers, opt-in email. Never refresh a production grant from a copy. |
 
 ## Verification and handoff
